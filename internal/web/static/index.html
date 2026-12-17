@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SypraWiki</title>
+    <link rel="stylesheet" href="/app.css">
+  </head>
+  <body>
+    <main>
+      <section id="login-panel" class="panel narrow">
+        <h1>SypraWiki</h1>
+        <p>Git-backed documentation.</p>
+        <form id="login-form">
+          <label>Email <input required type="email" name="email" autocomplete="username"></label>
+          <label>Password <input required type="password" name="password" autocomplete="current-password"></label>
+          <button class="icon-button" type="submit" aria-label="Sign in" data-tooltip="Sign in"><span aria-hidden="true">→</span></button>
+        </form>
+        <p id="login-error" class="error" role="alert"></p>
+      </section>
+
+      <section id="app-panel" hidden>
+        <header class="app-bar">
+          <div class="brand"><span class="brand-mark" aria-hidden="true">⌘</span><strong>SypraWiki</strong></div>
+          <label class="global-search"><span aria-hidden="true">⌕</span><input id="document-filter" aria-label="Search documents" placeholder="Search documentation"></label>
+          <div class="session"><span id="agent-name"></span><button id="logout" class="icon-button" aria-label="Sign out" data-tooltip="Sign out"><span aria-hidden="true">↪</span></button></div>
+        </header>
+        <div class="layout">
+          <aside class="repository-nav">
+            <div class="sidebar-title">Content</div>
+            <div class="icon-row">
+              <button id="new-document" class="icon-button" aria-label="New document" data-tooltip="New document"><span aria-hidden="true">＋</span></button>
+              <button id="new-project" class="icon-button" aria-label="New project" data-tooltip="New project"><span aria-hidden="true">▣</span></button>
+              <label class="icon-button" aria-label="Import document" data-tooltip="Import document"><span aria-hidden="true">⇧</span><input id="import-file" type="file"></label>
+            </div>
+            <nav id="documents"></nav>
+          </aside>
+          <article>
+            <div id="document-context" class="document-context" hidden><span id="document-path"></span><span id="document-revision"></span></div>
+            <div id="document-actions" hidden>
+              <button id="comment-document" class="icon-button" aria-label="Comment on document" data-tooltip="Comment on document"><span aria-hidden="true">☷</span></button>
+              <button id="show-document-comments" class="icon-button" aria-label="Document comments" data-tooltip="Document comments"><span aria-hidden="true">▤</span></button>
+              <button id="comment-selection" class="icon-button" aria-label="Comment on selection" data-tooltip="Comment on selection" hidden><span aria-hidden="true">●</span></button>
+              <button id="annotate-selection" class="icon-button" aria-label="Annotate selection" data-tooltip="Annotate selection" hidden><span aria-hidden="true">⌁</span></button>
+              <button id="edit-document" class="icon-button" aria-label="Edit document" data-tooltip="Edit document" hidden><span aria-hidden="true">✎</span></button>
+              <button id="move-document" class="icon-button" aria-label="Move document" data-tooltip="Move document" hidden><span aria-hidden="true">⇢</span></button>
+              <button id="show-history" class="icon-button" aria-label="Version history" data-tooltip="Version history"><span aria-hidden="true">◷</span></button>
+              <button id="show-latest-changes" class="icon-button" aria-label="Latest changes" data-tooltip="Latest changes"><span aria-hidden="true">Δ</span></button>
+              <button id="show-current" class="icon-button" aria-label="Current version" data-tooltip="Current version" hidden><span aria-hidden="true">↻</span></button>
+            </div>
+            <div id="document"></div>
+          </article>
+        </div>
+        <aside id="context-panel" class="context-panel" hidden></aside>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

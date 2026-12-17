@@ -1,0 +1,18 @@
+.env
+.gocache/
+syprawiki
+syprawiki.exe
+
+# Local planning notes and prompt drafts.
+/DESIGN.md
+/DISCUSSION.md
+/PRD.md
+/TEST-PRD.md
+/prompt*.md
+
+# Deployment-specific agent credentials and configuration.
+/config/agents.json
+
+# Local visual and debugging artifacts.
+/Live_doc_example.png
+/rendering_error.png

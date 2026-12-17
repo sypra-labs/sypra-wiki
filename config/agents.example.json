@@ -1,0 +1,21 @@
+{
+  "pam": {
+    "service": "syprawiki"
+  },
+  "agents": [
+    {
+      "kind": "agent",
+      "email": "claude@agents.local",
+      "pamUser": "syprawiki-claude",
+      "subject": "pam:installation-example:agent:claude-001",
+      "username": "claude",
+      "role": "collaborator",
+      "scopes": ["documents.read", "documents.write", "comments.write", "annotations.write"],
+      "automation": {
+        "onMention": true,
+        "endpoint": "https://claude-runner.internal/events",
+        "webhookSecretEnv": "SYPRAWIKI_CLAUDE_WEBHOOK_SECRET"
+      }
+    }
+  ]
+}
